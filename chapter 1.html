@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+	<meta charset="UTF-8">
+	<title>Quiz: Τεχνητή Νοημοσύνη & 4η Βιομηχανική Επανάσταση</title>
+	<style>
+		body { font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; line-height: 1.6; }
+		h2 { text-align: center; }
+		.question { margin-bottom: 25px; padding: 15px; border: 1px solid #ccc; border-radius: 8px; }
+		.choices label { display: block; margin: 5px 0; cursor: pointer; }
+		.correct { color: green; font-weight: bold; }
+		.incorrect { color: red; font-weight: bold; }
+		#submitBtn { display: block; margin: 30px auto; padding: 10px 20px; font-size: 16px; cursor: pointer; }
+		#result { text-align: center; font-weight: bold; margin-top: 20px; font-size: 18px; }
+	</style>
+</head>
+<body>
+<h2>Quiz: Κεφάλαιο 1: Εισαγωγή στην Τεχνητή Νοημοσύνη</h2>
+<div id="quiz"></div>
+<button id="submitBtn">Υπολογισμός Αποτελέσματος</button>
+<div id="result"></div>
+
+<script>
+	const questions = [
+		{question: 'Τι ορίζει την Τεχνητή Νοημοσύνη σύμφωνα με το κεφάλαιο;', choices: {A: 'Την ικανότητα των συστημάτων να αποθηκεύουν δεδομένα', B: 'Την ικανότητα των συστημάτων να μιμούνται ανθρώπινες γνωστικές λειτουργίες', C: 'Την απλή αυτοματοποίηση διαδικασιών', D: 'Την ηλεκτρονική επεξεργασία εικόνων'}, answer: 'B'},
+		{question: 'Ποιος εισήγαγε το τεστ Turing;', choices: {A: 'John McCarthy', B: 'Herbert Simon', C: 'Alan Turing', D: 'Geoffrey Hinton'}, answer: 'C'},
+		{question: 'Ποιο ήταν το πρώτο πρόγραμμα Τεχνητής Νοημοσύνης;', choices: {A: 'LISP', B: 'Deep Blue', C: 'Logic Theorist', D: 'AlphaGo'}, answer: 'C'},
+		{question: 'Σε ποια δεκαετία επινοήθηκε ο όρος "Artificial Intelligence";', choices: {A: '1940', B: '1950', C: '1960', D: '1970'}, answer: 'B'},
+		{question: 'Ποιος θεωρείται ο "πατέρας" της Τεχνητής Νοημοσύνης;', choices: {A: 'John McCarthy', B: 'Alan Turing', C: 'Marvin Minsky', D: 'Arthur Samuel'}, answer: 'A'},
+		{question: 'Ποια θεωρία θέτει τα όρια της υπολογιστικής ικανότητας των μηχανών;', choices: {A: 'Θεωρία Μάθησης', B: 'Θεωρία Υπολογισιμότητας', C: 'Θεωρία Παιγνίων', D: 'Θεωρία Πιθανοτήτων'}, answer: 'B'},
+		{question: 'Τι εξετάζει η Υπολογιστική Θεωρία Μάθησης;', choices: {A: 'Πώς οι μηχανές μπορούν να αισθάνονται', B: 'Πώς οι αλγόριθμοι μαθαίνουν από δεδομένα', C: 'Πώς λειτουργεί ο ανθρώπινος εγκέφαλος', D: 'Πώς δημιουργούνται δεδομένα'}, answer: 'B'},
+		{question: 'Ποια θεωρία βοηθά στη λήψη αποφάσεων υπό αβεβαιότητα;', choices: {A: 'Θεωρία Πιθανοτήτων και Στατιστική', B: 'Θεωρία Παιγνίων', C: 'Θεωρία Υπολογισιμότητας', D: 'Νευροεπιστήμη'}, answer: 'A'},
+		{question: 'Ποιο μοντέλο είναι πιο χρήσιμο για ανάλυση εικόνων;', choices: {A: 'RNN', B: 'CNN', C: 'SVM', D: 'Decision Tree'}, answer: 'B'},
+		{question: 'Ποιο μοντέλο είναι ιδανικό για επεξεργασία σειριακών δεδομένων;', choices: {A: 'RNN', B: 'CNN', C: 'Boosting', D: 'Naive Bayes'}, answer: 'A'},
+		{question: 'Τι χρησιμοποιεί η Ενισχυτική Μάθηση για να βελτιώνεται;', choices: {A: 'Ανταμοιβές και ποινές', B: 'Ανατροφοδότηση από χρήστες', C: 'Προγραμματισμένους κανόνες', D: 'Πίνακες δεδομένων'}, answer: 'A'},
+		{question: 'Ποια δεκαετία χαρακτηρίστηκε από την αναβίωση των νευρωνικών δικτύων;', choices: {A: '1960', B: '1970', C: '1980', D: '1990'}, answer: 'C'},
+		{question: 'Ποια τεχνολογία συνδέεται στενά με τη 4η Βιομηχανική Επανάσταση;', choices: {A: 'Μηχανική Μάθηση', B: 'Τεχνητή Νοημοσύνη', C: 'Εικονική Πραγματικότητα', D: '3D Εκτύπωση'}, answer: 'B'},
+		{question: 'Ποια εφαρμογή χρησιμοποιεί Τεχνητή Νοημοσύνη στην εκπαίδευση;', choices: {A: 'Duolingo', B: 'Excel', C: 'Wikipedia', D: 'Dropbox'}, answer: 'A'},
+		{question: 'Ποιο είναι χαρακτηριστικό της Ανθρώπινης Νοημοσύνης;', choices: {A: 'Ταχύτητα επεξεργασίας', B: 'Ενσυναίσθηση', C: 'Ακρίβεια', D: 'Αυτόματη μάθηση'}, answer: 'B'},
+		{question: 'Ποιο χαρακτηριστικό είναι αποκλειστικό της Τεχνητής Νοημοσύνης;', choices: {A: 'Δημιουργικότητα', B: 'Ταχύτητα', C: 'Ηθική κρίση', D: 'Προσαρμοστικότητα χωρίς δεδομένα'}, answer: 'B'},
+		{question: 'Ποιο στάδιο είναι πρώτο στην ανάλυση εταιρικών απαιτήσεων;', choices: {A: 'Καθορισμός KPIs', B: 'Ανάλυση Δεδομένων', C: 'Κατανόηση Επιχειρηματικών Στόχων', D: 'Συνεργασία Τμημάτων'}, answer: 'C'},
+		{question: 'Ποιο είναι κύριο εμπόδιο στην εφαρμογή AI στις επιχειρήσεις;', choices: {A: 'Έλλειψη δεδομένων', B: 'Πολυπλοκότητα δεδομένων', C: 'Υπερβολική αυτοματοποίηση', D: 'Απουσία στρατηγικών στόχων'}, answer: 'B'},
+		{question: 'Τι σημαίνει AGI;', choices: {A: 'Advanced General Integration', B: 'Artificial Global Intelligence', C: 'Artificial General Intelligence', D: 'Automated Global Interface'}, answer: 'C'},
+		{question: 'Ποιο χαρακτηριστικό διαχωρίζει τη μηχανική μάθηση από τη βαθιά μάθηση;', choices: {A: 'Η χρήση μικρών δεδομένων', B: 'Η χρήση απλών αλγορίθμων', C: 'Ο αριθμός στρωμάτων νευρώνων', D: 'Η χρήση στατιστικών μοντέλων'}, answer: 'C'},
+		{question: 'Ποιο εργαλείο χρησιμοποίησε η IKEA στη μελέτη περίπτωσης;', choices: {A: 'Chatbot Villy', B: 'Alexa API', C: 'Google AI Studio', D: 'IBM Watson'}, answer: 'A'},
+		{question: 'Ποιο είναι πλεονέκτημα της χρήσης AI στην εξυπηρέτηση πελατών;', choices: {A: 'Αποκλεισμός ανθρώπινου στοιχείου', B: 'Αυτόματη προσαρμογή απαντήσεων', C: 'Μείωση ποιοτικής εξυπηρέτησης', D: 'Αύξηση χρόνου απόκρισης'}, answer: 'B'},
+		{question: 'Ποια θεωρία συνδέεται με την αλληλεπίδραση ευφυών πρακτόρων;', choices: {A: 'Θεωρία Μάθησης', B: 'Θεωρία Παιγνίων', C: 'Θεωρία Πληροφορίας', D: 'Θεωρία Νευρώνων'}, answer: 'B'},
+		{question: 'Ποια τεχνολογία επέτρεψε τη ραγδαία ανάπτυξη της Τεχνητής Νοημοσύνης μετά το 2000;', choices: {A: 'Quantum Computing', B: 'Big Data', C: 'Blockchain', D: 'Edge Computing'}, answer: 'B'},
+		{question: 'Ποια είναι η κύρια πρόκληση των επιχειρήσεων κατά την ενσωμάτωση AI;', choices: {A: 'Έλλειψη κανονιστικού πλαισίου', B: 'Αντίσταση στην αλλαγή', C: 'Υπερβολική αυτοματοποίηση', D: 'Περιορισμός δεδομένων'}, answer: 'B'},
+		{question: 'Ποια εφαρμογή AI χρησιμοποιείται στη χρηματοοικονομική ανάλυση;', choices: {A: 'Robo-advisors', B: 'AutoCAD', C: 'Slack', D: 'WordPress'}, answer: 'A'},
+		{question: 'Ποια θεωρία βασίζεται στην κατανόηση του ανθρώπινου εγκεφάλου;', choices: {A: 'Νευροεπιστήμη και Θεωρία του Νου', B: 'Θεωρία Παιγνίων', C: 'Υπολογιστική Μάθηση', D: 'Θεωρία Πιθανοτήτων'}, answer: 'A'},
+		{question: 'Ποιο είναι το κύριο πλεονέκτημα των βαθιών νευρωνικών δικτύων;', choices: {A: 'Χρειάζονται λίγα δεδομένα', B: 'Αναγνωρίζουν πολύπλοκα πρότυπα', C: 'Είναι οικονομικά φτηνά', D: 'Δεν χρειάζονται υπολογιστική ισχύ'}, answer: 'B'},
+		{question: 'Ποιο στοιχείο καθιστά τα CNNs μοναδικά;', choices: {A: 'Αναγνωρίζουν κείμενο', B: 'Αναλύουν εικόνες', C: 'Επεξεργάζονται ήχο', D: 'Ελέγχουν λογιστικά συστήματα'}, answer: 'B'},
+		{question: 'Ποιο από τα παρακάτω είναι εφαρμογή AI στις μεταφορές;', choices: {A: 'Tesla Autopilot', B: 'Airbnb', C: 'TripAdvisor', D: 'Google Maps Classic'}, answer: 'A'},
+		{question: 'Ποια είναι η κύρια αρχή της Τεχνητής Νοημοσύνης;', choices: {A: 'Ανάλυση δεδομένων και μάθηση από αυτά', B: 'Αντικατάσταση ανθρώπων', C: 'Απλή αυτοματοποίηση', D: 'Αποθήκευση δεδομένων'}, answer: 'A'},
+		{question: 'Ποια θεωρία προσδιορίζει την αλληλεπίδραση ανθρώπων και μηχανών;', choices: {A: 'Θεωρία του Νου', B: 'Θεωρία Παιγνίων', C: 'Θεωρία Υπολογισιμότητας', D: 'Θεωρία Συμπεριφοράς'}, answer: 'A'},
+		{question: 'Ποιο μοντέλο είναι κατάλληλο για πρόβλεψη χρονικών ακολουθιών;', choices: {A: 'Markov Model', B: 'Decision Tree', C: 'SVM', D: 'CNN'}, answer: 'A'},
+		{question: 'Ποια είναι η κύρια λειτουργία των Bayesian Networks;', choices: {A: 'Αναγνώριση προτύπων σε εικόνες', B: 'Ανάλυση πιθανοτήτων μεταξύ μεταβλητών', C: 'Αναγνώριση συναισθημάτων', D: 'Δημιουργία δεδομένων'}, answer: 'B'},
+		{question: 'Ποια είναι η κύρια διαφορά ανθρώπινης και τεχνητής νοημοσύνης;', choices: {A: 'Η AI μαθαίνει μέσω εμπειριών', B: 'Η ανθρώπινη έχει ενσυναίσθηση και αξίες', C: 'Η AI έχει δημιουργικότητα', D: 'Η ανθρώπινη βασίζεται σε δεδομένα'}, answer: 'B'},
+		{question: 'Ποιο είναι το κύριο πλεονέκτημα της συνεργασίας ανθρώπου και AI;', choices: {A: 'Αύξηση αυτοματοποίησης χωρίς ηθική', B: 'Συνδυασμός ακρίβειας και δημιουργικότητας', C: 'Αντικατάσταση εργαζομένων', D: 'Μείωση κόστους εκπαίδευσης'}, answer: 'B'},
+		{question: 'Ποιο εργαλείο εισήγαγε ο John McCarthy;', choices: {A: 'Python', B: 'FORTRAN', C: 'LISP', D: 'Pascal'}, answer: 'C'},
+		{question: 'Ποιο είναι το βασικό μειονέκτημα των deep learning μοντέλων;', choices: {A: 'Μικρή ακρίβεια', B: 'Χαμηλή ταχύτητα', C: 'Απαίτηση μεγάλων δεδομένων και υπολογιστικής ισχύος', D: 'Αδυναμία ανάλυσης προτύπων'}, answer: 'C'},
+		{question: 'Ποια δεκαετία εμφανίστηκαν τα expert systems όπως το DENDRAL;', choices: {A: '1950', B: '1960', C: '1970', D: '1980'}, answer: 'B'},
+		{question: 'Ποια εταιρεία χρησιμοποίησε την Villy για εξυπηρέτηση πελατών;', choices: {A: 'IKEA', B: 'Amazon', C: 'Apple', D: 'Google'}, answer: 'A'},
+		{question: 'Ποια μέθοδος αξιολογεί την επιτυχία λύσης AI;', choices: {A: 'KPI', B: 'ROI', C: 'API', D: 'HTTP'}, answer: 'A'},
+		{question: 'Ποιο είναι το κύριο όφελος της ανάλυσης εταιρικών απαιτήσεων;', choices: {A: 'Αύξηση κόστους', B: 'Αποφυγή συνεργασίας', C: 'Ευθυγράμμιση τεχνολογίας και επιχειρηματικών στόχων', D: 'Απλοποίηση μοντέλων'}, answer: 'C'},
+		{question: 'Ποια εφαρμογή AI χρησιμοποιείται για μετάφραση σε πραγματικό χρόνο;', choices: {A: 'Google Translate', B: 'Alexa', C: 'Excel', D: 'Canva'}, answer: 'A'},
+		{question: 'Ποιο χαρακτηριστικό της ανθρώπινης νοημοσύνης είναι αδύνατο για την AI;', choices: {A: 'Ανάλυση δεδομένων', B: 'Ενσυναίσθηση', C: 'Αυτοματοποίηση', D: 'Ακρίβεια'}, answer: 'B'},
+		{question: 'Ποιο είναι το κύριο ηθικό ζήτημα της Τεχνητής Νοημοσύνης;', choices: {A: 'Έλλειψη διαφάνειας και απορρήτου', B: 'Υπερβολική ακρίβεια', C: 'Αργή ανάπτυξη', D: 'Περιορισμένη χρήση'}, answer: 'A'},
+		{question: 'Ποια είναι βασική αρχή των συστημάτων AI;', choices: {A: 'Ανάλυση δεδομένων, εκμάθηση και αυτοματοποίηση αποφάσεων', B: 'Αποθήκευση δεδομένων χωρίς ανάλυση', C: 'Απλή συλλογή πληροφοριών', D: 'Χρήση αισθητήρων'}, answer: 'A'},
+		{question: 'Ποια εφαρμογή AI χρησιμοποιείται σε χρηματοοικονομικές υπηρεσίες;', choices: {A: 'Αυτόματη ανίχνευση απάτης', B: 'Επεξεργασία κειμένου', C: 'Διαχείριση email', D: 'Ανάπτυξη λογισμικού'}, answer: 'A'},
+		{question: 'Ποια μορφή μάθησης βασίζεται σε εποπτευόμενη εκπαίδευση;', choices: {A: 'Reinforcement', B: 'Supervised Learning', C: 'Unsupervised Learning', D: 'Deep Reinforcement'}, answer: 'B'},
+		{question: 'Ποιο εργαλείο ανάλυσης δεδομένων βοηθά στην εξατομίκευση εμπειρίας χρήστη;', choices: {A: 'Big Data Analytics', B: 'IoT Framework', C: 'Excel', D: 'VR Studio'}, answer: 'A'},
+		{question: 'Ποιο χαρακτηριστικό είναι κοινό σε ανθρώπινη και τεχνητή νοημοσύνη;', choices: {A: 'Ενσυναίσθηση', B: 'Επίλυση προβλημάτων', C: 'Ηθική κρίση', D: 'Φαντασία'}, answer: 'B'},
+		{question: 'Ποιο εργαλείο AI χρησιμοποιείται στην ψυχαγωγία για προτάσεις περιεχομένου;', choices: {A: 'Netflix Algorithm', B: 'Photoshop', C: 'Dropbox', D: 'Wikipedia'}, answer: 'A'},
+		{question: 'Ποιο είναι το κύριο αποτέλεσμα της εφαρμογής AI στην IKEA;', choices: {A: 'Μείωση χρόνου απόκρισης κατά 50%', B: 'Αύξηση κόστους εξυπηρέτησης', C: 'Μείωση ικανοποίησης πελατών', D: 'Αναστολή της χρήσης AI'}, answer: 'A'},
+		{question: 'Ποια επιστήμη συμβάλλει στη θεωρητική βάση της AI;', choices: {A: 'Στατιστική', B: 'Αστρονομία', C: 'Γεωγραφία', D: 'Χημεία'}, answer: 'A'},
+		{question: 'Ποια δεκαετία σηματοδότησε την ενσωμάτωση AI σε προϊόντα καθημερινότητας;', choices: {A: '1990', B: '2000', C: '2010', D: '2020'}, answer: 'C'},
+		{question: 'Ποιο χαρακτηριστικό κάνει τα RNNs ξεχωριστά;', choices: {A: 'Χρήση επανατροφοδότησης για σειρές δεδομένων', B: 'Αναγνώριση εικόνων', C: 'Χρήση μεγάλων δεδομένων', D: 'Απλή ανάλυση δεδομένων'}, answer: 'A'},
+		{question: 'Ποιο είναι το κύριο αποτέλεσμα της ανάλυσης δεδομένων στις επιχειρήσεις;', choices: {A: 'Τυχαία απόφαση', B: 'Βελτιωμένη στρατηγική και απόδοση', C: 'Μείωση ανταγωνισμού', D: 'Αύξηση λαθών'}, answer: 'B'}
+	];
+	
+	
+	
+	const quizContainer = document.getElementById('quiz');
+	const resultContainer = document.getElementById('result');
+	const submitBtn = document.getElementById('submitBtn');
+	
+	function renderQuiz() {
+		questions.forEach((q, index) => {
+			const questionDiv = document.createElement('div');
+			questionDiv.className = 'question';
+			questionDiv.innerHTML = `<p><strong>${index + 1}. ${q.question}</strong></p>`;
+			
+			const choicesDiv = document.createElement('div');
+			choicesDiv.className = 'choices';
+			for (const key in q.choices) {
+				const choiceLabel = document.createElement('label');
+				choiceLabel.innerHTML = `
+            <input type="radio" name="q${index}" value="${key}">
+            ${key}. ${q.choices[key]}
+          `;
+				choicesDiv.appendChild(choiceLabel);
+			}
+			
+			questionDiv.appendChild(choicesDiv);
+			quizContainer.appendChild(questionDiv);
+		});
+	}
+	
+	function gradeQuiz() {
+		let correct = 0;
+		const questionDivs = document.querySelectorAll('.question');
+		questionDivs.forEach((div, index) => {
+			const selected = document.querySelector(`input[name="q${index}"]:checked`);
+			let feedback = div.querySelector('.feedback');
+			if (!feedback) {
+				feedback = document.createElement('p');
+				feedback.classList.add('feedback');
+				div.appendChild(feedback);
+			}
+			if (selected) {
+				if (selected.value === questions[index].answer) {
+					correct++;
+					feedback.textContent = '✔️ Σωστό!';
+					feedback.className = 'feedback correct';
+				} else {
+					feedback.textContent = `❌ Λάθος! Σωστή απάντηση: ${questions[index].answer}`;
+					feedback.className = 'feedback incorrect';
+				}
+			} else {
+				feedback.textContent = `⚠️ Δεν επιλέχθηκε απάντηση. Σωστή: ${questions[index].answer}`;
+				feedback.className = 'feedback incorrect';
+			}
+		});
+		const percentage = ((correct / questions.length) * 100).toFixed(1);
+		resultContainer.textContent = `Σκορ: ${correct}/${questions.length} (${percentage}%)`;
+	}
+	
+	renderQuiz();
+	submitBtn.addEventListener('click', gradeQuiz);
+</script>
+</body>
+</html>
